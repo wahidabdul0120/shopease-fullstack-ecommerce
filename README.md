@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ShopEase
 
 A full-stack e-commerce demo: **Spring Boot 4.1.1 (Java 25)** REST API + **React 19.3 / Vite 8.3** storefront and admin area, backed by **MySQL 8.4**.
@@ -183,3 +184,7 @@ The package was produced in a sandbox with **no network access, no Maven, no MyS
 | Frontend: `npm install`, `vite build`, browser behaviour, React Router pages | **Not run** |
 
 Treat the first `mvn spring-boot:run` and `npm run build` on your machine as the real compile. Spring Boot 4 reorganised several packages and starters; if the compiler flags a mismatch, it will most likely be an import or starter name, which is quick to adjust.
+=======
+# shopease-fullstack-ecommerce
+Full Stack E-commerce Application using Spring Boot and React
+>>>>>>> d5d4e2ecf0edd9bdbac7d653d2ac4cb66ae51e3a
