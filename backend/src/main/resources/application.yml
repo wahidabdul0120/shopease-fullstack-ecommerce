@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: shopease
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/shopease?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:shopease}
+    password: ${DB_PASSWORD:shopease_pw}
+  jpa:
+    open-in-view: false          # all mapping happens inside @Transactional services
+    hibernate:
+      ddl-auto: update           # local development convenience; use migrations (Flyway/Liquibase) in production
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        default_batch_fetch_size: 50
+
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  jwt:
+    # >= 32 bytes. Override with the JWT_SECRET environment variable outside local development.
+    secret: ${JWT_SECRET:shopease-local-dev-secret-change-me-0123456789abcdef}
+    expiration-minutes: 120
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  seed:
+    enabled: ${SEED_ENABLED:true}
+    # Documented LOCAL-DEVELOPMENT-ONLY credentials. Never reuse these anywhere real.
+    admin-email: admin@shopease.local
+    admin-password: Admin@12345
+    demo-user-email: user@shopease.local
+    demo-user-password: User@12345
+
+logging:
+  level:
+    root: INFO
+    com.shopease: INFO

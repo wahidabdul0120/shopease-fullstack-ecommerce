@@ -1,0 +1,27 @@
+# Optional: starts MySQL 8.4 for local development.
+#   docker compose up -d
+# Credentials below match backend/src/main/resources/application.yml defaults.
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: shopease-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_pw
+      MYSQL_DATABASE: shopease
+      MYSQL_USER: shopease
+      MYSQL_PASSWORD: shopease_pw
+      TZ: UTC
+    ports:
+      - "3306:3306"
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_pw"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql-data:

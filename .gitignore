@@ -1,0 +1,28 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Backend (Maven / Java)
+backend/target/
+*.class
+*.log
+hs_err_pid*
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Environment files (keep the *.example templates)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local database volumes
+mysql-data/
