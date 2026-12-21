@@ -1,9 +1,10 @@
 <<<<<<< HEAD
-# ShopEase
+# ShopEase Link - https://shopease-fullstack-ecommerce.vercel.app/
 
 A full-stack e-commerce demo: **Spring Boot 4.1.1 (Java 25)** REST API + **React 19.3 / Vite 8.3** storefront and admin area, backed by **MySQL 8.4**.
 
 Customers can register, browse and search the catalogue, filter by category, manage a cart, check out with a **simulated** payment and track their orders. Admins manage products, categories and orders from a dashboard.
+
 
 > This is a demo project. Payments are simulated, the seeded credentials below are for **local development only**, and the schema is managed with Hibernate `ddl-auto: update` rather than migrations.
 
